@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Deals Pakistan - Your Tech Destination</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --bg-color: #fafafa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --urdu-bg: #f0f4f8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 25px 0;
+            margin: -20px -20px 30px;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-arabic {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-en {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667db6 0%, #2c3e50 100%);
+            color: white;
+            padding: 40px 0;
+            margin: -20px -20px 30px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 30px 0;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .category-card h3 {
+            font-size: 16px;
+            margin: 10px 0 5px;
+            color: var(--primary-color);
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-brand {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 8px 0;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            font-size: 14px;
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid #eee;
+        }
+
+        .product-rating .stars {
+            color: #f1c40f;
+            font-size: 12px;
+            margin-right: 3px;
+        }
+
+        .product-rating .count {
+            font-size: 11px;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .product-action {
+            padding: 10px 15px;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            margin-top: auto;
+            font-size: 13px;
+        }
+
+        .product-action a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .filter-bar {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar select, .filter-bar input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .currency-pkr {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .affiliate-disclosure {
+            background: #fff3e0;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 13px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            margin: -20px -20px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 20px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .urdu-label {
+            direction: rtl;
+            font-family: 'Urdu Typesetting', system-ui, sans-serif;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            margin: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+        }
+
+        .btn-disclosure {
+            background: #f39c12;
+            color: white;
+        }
+
+        @media (min-width: 768px) {
+            .nav { display: block; }
+            .hero h2 { font-size: 40px; }
+        }
+
+        .mobile-only {
+            display: block;
+        }
+
+        .desktop-only {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-arabic">تك</div>
+                <div class="logo-en">Tech Deals Pakistan</div>
+            </div>
+            <nav class="nav">
+                <a href="#categories">Categories</a>
+                <a href="#products">Products</a>
+                <a href="#deals">Best Deals</a>
+                <a href="#top-rated">Top Rated</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h2>Best Tech Deals in Pakistan</h2>
+            <p>Find the latest prices, comparisons and authentic reviews on tech products from trusted sellers</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+        <div class="container">
+            <h2 class="section-title">Product Categories</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">🔋</div>
+                    <h3>Charging Cables</h3>
+                    <p>All types of charging cables for smartphones and devices</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⚡</div>
+                    <h3>Fast Chargers</h3>
+                    <p>High-speed chargers for quick charging</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔋</div>
+                    <h3>Power Banks</h3>
+                    <p>Portable power banks for on-the-go charging</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>Wireless Chargers</h3>
+                    <p>Wireless charging pads and magnetic stands</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📦</div>
+                    <h3>Mobile Covers</h3>
+                    <p>Protective cases for all phone models</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🛡️</div>
+                    <h3>Screen Protectors</h3>
+                    <p>Tempered glass and film protectors</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🪑</div>
+                    <h3>Phone Stands</h3>
+                    <p>Stands, car mounts and holders</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔌</div>
+                    <h3>OTG Adapters</h3>
+                    <p>Connect USB devices to your phone</p>
+                </div>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">💾</div>
+                    <h3>USB Hubs & Card Readers</h3>
+                    <p>4-port hubs and memory card readers</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🗂️</div>
+                    <h3>Memory Cards & USB Drives</h3>
+                    <p>SD cards, microSD and flash drives</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎧</div>
+                    <h3>Earbuds & Headphones</h3>
+                    <p>True wireless and wired audio</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔊</div>
+                    <h3>Bluetooth Speakers</h3>
+                    <p>Portable speakers for outdoor use</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⌚</div>
+                    <h3>Smartwatches & Bands</h3>
+                    <p>Fitness tracking and smartwatches</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⌨️</div>
+                    <h3>Keyboards & Mice</h3>
+                    <p>Computer input devices</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎮</div>
+                    <h3>Gaming Accessories</h3>
+                    <p>Mice, keyboards and gaming pads</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💿</div>
+                    <h3>SSDs & Computer Acc.</h3>
+                    <p>Storage and computer add-ons</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="filter-bar">
+                <select id="catFilter" onchange="filterProducts(this.value)">
+                    <option value="">All Categories</option>
+                    <option value="Charging cables">Charging cables</option>
+                    <option value="Fast chargers">Fast chargers</option>
+                    <option value="Power banks">Power banks</option>
+                    <option value="Wireless and magnetic chargers">Wireless chargers</option>
+                    <option value="Mobile covers">Mobile covers</option>
+                    <option value="Screen protectors">Screen protectors</option>
+                    <option value="Phone stands and holders">Phone stands</option>
+                    <option value="OTG adapters">OTG adapters</option>
+                    <option value="USB hubs and card readers">USB hubs</option>
+                    <option value="Memory cards and USB drives">Memory cards</option>
+                    <option value="Earbuds and headphones">Earbuds</option>
+                    <option value="Bluetooth speakers">Speakers</option>
+                    <option value="Smartwatches and fitness bands">Smartwatches</option>
+                    <option value="Keyboards and mice">Keyboards</option>
+                    <option value="Gaming accessories">Gaming</option>
+                    <option value="SSDs and computer accessories">SSDs</option>
+                    <option value="Laptop stands and cooling pads">Laptop stands</option>
+                    <option value="Webcams and microphones">Webcams</option>
+                    <option value="Tripods and ring lights">Tripods</option>
+                    <option value="Car chargers and holders">Car chargers</option>
+                    <option value="Smart-home gadgets">Smart home</option>
+                    <option value="Rechargeable lights and portable fans">Lights/Fans</option>
+                    <option value="Projectors and other useful gadgets">Projectors</option>
+                </select>
+                <select id="sortBy" onchange="sortProducts(this.value)">
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="rating">Rating: High to Low</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products loaded by JS -->
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <p style="color: #666; font-size: 14px;">Loading products from database...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Deals Section -->
+    <section class="section" id="deals">
+        <div class="container">
+            <h2 class="section-title">Best Deals This Week</h2>
+            <div class="deal-grid">
+                <!-- Deals loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Rated Section -->
+    <section class="section" id="top-rated">
+        <div class="container">
+            <h2 class="section-title">Top Rated Products</h2>
+            <div class="product-grid" id="topRatedGrid">
+                <!-- Top rated loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Disclosure -->
+    <div class="affiliate-disclosure" id="affDisclosure">
+        <strong>Affiliate Disclosure:</strong> Tech Deals Pakistan participates in affiliate marketing programs. We may earn small commissions from qualifying purchases at no extra cost to you. This helps us keep providing free tech content. All product recommendations are based on quality and value, not commission rates.
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Tech Deals Pakistan</h4>
+                <p>Your trusted source for tech deals in Pakistan. We help you find the best prices and products.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#categories">Charging Cables</a></li>
+                    <li><a href="#categories">Fast Chargers</a></li>
+                    <li><a href="#categories">Power Banks</a></li>
+                    <li><a href="#categories">Mobile Covers</a></li>
+                    <li><a href="#categories">Smartwatches</a></li>
+                    <li><a href="#categories">Gaming Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="#affiliate">Affiliate Disclosure</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <p>Stay updated with latest deals:</p>
+                <div style="margin-top: 15px;">
+                    <a href="#" style="color: rgba(255,255,255,0.7); margin-right: 10px; font-size: 18px;">📱</a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); margin-right: 10px; font-size: 18px;">📸</a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 18px;">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tech Deals Pakistan. All rights reserved.<br>
+            PKR Currency | Mobile First Design | Free Resources
+        </div>
+    </footer>
+
+    <script>
+        // Product data from CSV import
+        const allProducts = [
+            {"id":"PD001","name":"iPhone 15 Pro Max 256GB","category":"Smartphones","seller":"Daraz Pakistan","price":299999,"previous_price":319999,"rating":4.5,"reviews":1250,"warranty":"1 year official warranty","specs":"6.7-inch, A17 Pro, 48MP cam"},{"id":"PD002","name":"Samsung Galaxy S25 Ultra","category":"Smartphones","seller":"Shophive","price":279999,"previous_price":299999,"rating":4.3,"reviews":890,"warranty":"1 year manufacturer warranty","specs":"6.9-inch, 200MP cam"},{"id":"PD003","name":"OnePlus 12R 5G","category":"Smartphones","seller":"PriceDot","price":249999,"previous_price":269999,"rating":4.2,"reviews":650,"warranty":"6 months warranty","specs":"5000mAh, 120W charging"},{"id":"PD004","name":"Sony WH-1000XM5","category":"Earbuds and Headphones","seller":"Daraz Pakistan","price":44999,"previous_price":49999,"rating":4.7,"reviews":3800,"warranty":"2 year warranty","specs":"Industry-leading NC"},{"id":"PD005","name":"Samsung Galaxy Buds2 Pro","category":"Earbuds and Headphones","seller":"Shophive","price":12999,"previous_price":14999,"rating":4.4,"reviews":2100,"warranty":"1 year warranty","specs":"2-way speakers, 36-hr bat"},{"id":"PD006","name":"iPhone 15 Charging Cable (1m)","category":"Charging cables","seller":"Daraz Pakistan","price":899,"previous_price":1199,"rating":4.5,"reviews":4500,"warranty":"6 months warranty","specs":"MFi certified, fast charg"},{"id":"PD007","name":"Anker 3-in-1 Magnetic Charger","category":"Fast chargers","seller":"PriceDot","price":5499,"previous_price":6499,"rating":4.6,"reviews":890,"warranty":"18 months warranty","specs":"3-in-1, magnetic align"},{"id":"PD008","name":"Samsung 5000mAh Power Bank","category":"Power banks","seller":"Shophive","price":2299,"previous_price":2499,"rating":4.3,"reviews":1560,"warranty":"1 year warranty","specs":"Fast charging, LED indic"},{"id":"PD009","name":"TP-Link USB 3.0 Hub","category":"OTG adapters","seller":"Daraz Pakistan","price":3499,"previous_price":3999,"rating":4.2,"reviews":780,"warranty":"2 year warranty","specs":"4-port hub, plug-and-play"},{"id":"PD010","name":"SanDisk 128GB USB 3.0 Flash Drive","category":"Memory cards and USB drives","seller":"Shophive","price":2799,"previous_price":3299,"rating":4.5,"reviews":1200,"warranty":"10 years warranty","specs":"Fast transfer, durable"},{"id":"PD011","name":"JBL Go 4 Bluetooth Speaker","category":"Bluetooth speakers","seller":"Daraz Pakistan","price":7999,"previous_price":8999,"rating":4.6,"reviews":520,"warranty":"2 year warranty","specs":"Portable, waterproof"},{"id":"PD012","name":"Apple Watch Series 9 41mm","category":"Smartwatches and fitness bands","seller":"Shophive","price":79999,"previous_price":84999,"rating":4.8,"reviews":4500,"warranty":"1 year warranty","specs":"Blood oxygen, ECG"},{"id":"PD013","name":"Logitech K120 Keyboard","category":"Keyboards and mice","seller":"Daraz Pakistan","price":3299,"previous_price":3599,"rating":4.3,"reviews":650,"warranty":"2 year warranty","specs":"Plug-and-play, spill-res"},{"id":"PD014","name":"Redragon M602 Gaming Mouse","category":"Gaming accessories","seller":"Shophive","price":2499,"previous_price":2999,"rating":4.4,"reviews":890,"warranty":"1 year warranty","specs":"RGB, adjustable DPI"},{"id":"PD015","name":"Samsung 1TB SSD","category":"SSDs and computer accessories","seller":"PriceDot","price":14999,"previous_price":15999,"rating":4.7,"reviews":320,"warranty":"5 year warranty","specs":"NVMe M.2, 5150MB/s"},{"id":"PD016","name":"Roost Laptop Stand","category":"Laptop stands and cooling pads","seller":"Daraz Pakistan","price":4999,"previous_price":5999,"rating":4.5,"reviews":420,"warranty":"1 year warranty","specs":"Ergonomic, aluminum"},{"id":"PD017","name":"Deepcool CC500 Cooling Pad","category":"Laptop stands and cooling pads","seller":"Shophive","price":3899,"previous_price":4299,"rating":4.3,"reviews":560,"warranty":"2 year warranty","specs":"5-speed fan, alum base"},{"id":"PD018","name":"Logitech C920 Webcam","category":"Webcams and microphones","seller":"Daraz Pakistan","price":8999,"previous_price":9999,"rating":4.4,"reviews":780,"warranty":"1 year warranty","specs":"1080p HD, auto focus"},{"id":"PD019","name":"Neewer Ring Light 18inch","category":"Tripods and ring lights","seller":"Shophive","price":7499,"previous_price":8999,"rating":4.6,"reviews":340,"warranty":"2 year warranty","specs":"Dimmable, tripod mount"},{"id":"PD020","name":"Anker Car Charger 30W","category":"Car chargers and holders","seller":"PriceDot","price":1599,"previous_price":1999,"rating":4.5,"reviews":210,"warranty":"1 year warranty","specs":"Fast charging, multi-prote"},{"id":"PD021","name":"Xiaomi Mi Band 8","category":"Smartwatches and fitness bands","seller":"Shophive","price":4499,"previous_price":4999,"rating":4.7,"reviews":1800,"warranty":"1 year warranty","specs":"SpO2, sleep tracking"},{"id":"PD022","name":"Keychron K3 Mechanical Keyboard","category":"Keyboards and mice","seller":"Daraz Pakistan","price":8999,"previous_price":9499,"rating":4.6,"reviews":1200,"warranty":"2 year warranty","specs":"Hot-swappable, compact"},{"id":"PD023","name":"HyperX Fury Gaming Mouse","category":"Gaming accessories","seller":"Shophive","price":3899,"previous_price":4299,"rating":4.5,"reviews":760,"warranty":"2 year warranty","specs":"Ergonomic, programmable"},{"id":"PD024","name":"Samsung 512GB EVO Plus Memory Card","category":"Memory cards and USB drives","seller":"PriceDot","price":2899,"previous_price":3299,"rating":4.8,"reviews":950,"warranty":"10 years warranty","specs":"A1 rating, 130MB/s"},{"id":"PD025","name":"JBL PartyBox 310","category":"Bluetooth speakers","seller":"Daraz Pakistan","price":44999,"previous_price":49999,"rating":4.7,"reviews":180,"warranty":"2 year warranty","specs":"Party mode, bass boost"}
+        ];
+
+        let currentSort = 'price_asc';
+
+        function sortProducts(sortType) {
+            currentSort = sortType;
+            let sorted = [...allProducts];
+            
+            if (sortType === 'price_asc') {
+                sorted.sort((a, b) => a.price - b.price);
+            } else if (sortType === 'price_desc') {
+                sorted.sort((a, b) => b.price - a.price);
+            } else if (sortType === 'rating') {
+                sorted.sort((a, b) => b.rating - a.rating);
+            }
+            
+            renderProducts(sorted);
+        }
+
+        function filterProducts(category) {
+            const filtered = category 
+                ? allProducts.filter(p => p.category === category)
+                : allProducts;
+            renderProducts(filtered);
+        }
+
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            if (productsToRender.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No products found matching your filters.</p>';
+                return;
+            }
+
+            productsToRender.forEach((p, index) => {
+                const oldPrice = p.previous_price ? `${p.previous_price.toLocaleString()} PKR` : null;
+                const isMobile = window.innerWidth < 768;
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Determine badge if on offer
+                const isOnOffer = p.previous_price && p.price < p.previous_price;
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        ${isOnOffer ? '<span style="background: #e74c3c; color: white; padding: 3px 8px; border-radius: 4px; font-size: 10px; margin: 0 5px;">Deal</span>' : ''}
+                        <span style="font-size: 24px; color: #e74c3c;">📱</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">${p.category}</span>
+                        <h3 class="product-name" title="${p.name}">${p.name.length > 30 ? p.name.substring(0, 30) + '...' : p.name}</h3>
+                        <p class="product-price">
+                            <span class="currency-pkr">${p.price.toLocaleString()} PKR</span>
+                            ${oldPrice ? '<span class="old-price">' + oldPrice + '</span>' : ''}
+                        </p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="count">(${p.reviews})</span>
+                        </div>
+                    </div>
+                    <div class="product-action">
+                        <a href="${p.affiliate_link}" target="_blank" style="color: white; text-decoration: none; font-weight: bold;">View Deal →</a>
+                    </div>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        // Initial render - show all products
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(allProducts);
+        });
+    </script>
+</body>
+</html>
