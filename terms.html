@@ -3,80 +3,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
     <title>Terms and Conditions - Tech Deals Pakistan</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #fafafa; color: #333333; line-height: 1.6; }
-        .container { max-width: 800ps; margin: 0 auto; padding: 20px; }
-        .header { background: #2c3e50; color: white; padding: 25px 0; margin: -20px -20px 30px; text-align: center; }
-        .content { max-width: 800px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .footer { background: #2c3e50; color: rgba(255,255,255,0.7); padding: 20px 0; text-align: center; font-size: 13px; margin: -20px -20px 0; }
-        .btn-back { display: inline-block; padding: 10px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; margin: 10px 0; font-size: 14px; }
-        h2 { color: #2c3e50; font-size: 20px; margin-bottom: 15px; }
-        h3 { color: #3498db; font-size: 16px; margin-bottom: 10px; }
-        ul { margin-left: 20px; margin-bottom: 15px; }
-        li { margin-bottom: 8px; }
-        .code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 12px; }
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --bg-color: #fafafa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --muted-color: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-arabic {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-en {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Side Navigation */
+        .side-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            padding-top: 60px;
+            overflow-y: auto;
+        }
+
+        .side-nav.open {
+            transform: translateX(0);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-nav h2 {
+            font-size: 20px;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+
+        .side-nav ul {
+            list-style: none;
+        }
+
+        .side-nav li {
+            margin: 0;
+        }
+
+        .side-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.2s;
+        }
+
+        .side-nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        /* Content */
+        .content-area {
+            padding: 30px 0;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .content-card h3 {
+            color: var(--secondary-color);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .content-card h2 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .content-card ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content-card li {
+            margin-bottom: 8px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            background: #2980b9;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            margin: -20px -20px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 20px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .menu-toggle { display: none; }
+            .side-nav { position: static; width: auto; height: auto; transform: none; background: transparent; padding: 0; overflow: visible; }
+            .nav-overlay { display: none; }
+            .close-btn { display: none; }
+            .side-nav ul { display: flex; gap: 20px; padding: 0; border: none; }
+            .side-nav li { margin: 0; }
+            .side-nav a {
+                padding: 10px 0;
+                color: rgba(255,255,255,0.9);
+                border: none;
+                font-size: 14px;
+            }
+            .side-nav a:hover { background: transparent; color: white; }
+            .header-container { flex-wrap: nowrap; }
+        }
     </style>
 </head>
 <body>
-    <div class="header">
-        <div class="container">
-            <h1>Terms and Conditions</h1>
-        </div>
+
+    <!-- Side Navigation -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="side-nav" id="sideNav">
+        <button class="close-btn" id="closeNav">×</button>
+        <h2>Tech Deals Pakistan</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">All Products</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#deals">Latest Deals</a></li>
+            <li><a href="index.html#top-rated">Top Rated</a></li>
+            <li><a href="comparison.html">Product Comparison</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li>
+        </ul>
     </div>
 
-    <div class="container">
-        <div class="content">
-            <h2>Terms and Conditions for Tech Deals Pakistan</h2>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-arabic">تك</div>
+                <div class="logo-en">Tech Deals Pakistan</div>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        </div>
+    </header>
 
-            <h3>1. Acceptance of Terms</h3>
-            <p>By accessing and using the Tech Deals Pakistan platform, you agree to comply with these terms and conditions. These terms apply to all visitors, users, and others who access or use the platform.</p>
+    <!-- Content -->
+    <div class="content-area">
+        <div class="container">
+            <h1 class="section-title">Terms and Conditions</h1>
+            <div class="content-card">
+                <h2>Terms and Conditions for Tech Deals Pakistan</h2>
 
-            <h3>2. Use of Platform</h3>
-            <p>You agree to use the platform for lawful purposes only. You must not:</p>
-            <ul>
-                <li>Use the platform for any illegal or unauthorized purpose.</li>
-                <li>Violate any local, state, national, or international laws.</li>
-                <li>Attempt to gain unauthorized access to any portion of the platform.</li>
-                <li>Violate any applicable laws and regulations.</li>
-            </ul>
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing and using the Tech Deals Pakistan platform, you agree to comply with these terms and conditions. These terms apply to all visitors, users, and others who access or use the platform.</p>
 
-            <h3>3. Product Information Accuracy</h3>
-            <p>While we strive to provide accurate and up-to-date product information, we do not warrant or guarantee the accuracy, completeness, or timeliness of any product data. Prices, availability, and specifications may change without notice. Users should verify all information on the merchant's official website before making a purchase.</p>
+                <h3>2. Use of Platform</h3>
+                <p>You agree to use the platform for lawful purposes only. You must not:</p>
+                <ul>
+                    <li>Use the platform for any illegal or unauthorized purpose.</li>
+                    <li>Violate any local, state, national, or international laws.</li>
+                    <li>Attempt to gain unauthorized access to any portion of the platform.</li>
+                    <li>Violate any applicable laws and regulations.</li>
+                </ul>
 
-            <h3>4. Affiliate Relationships</h3>
-            <p>Tech Deals Pakistan participates in affiliate marketing programs. When you click on an affiliate link and make a purchase, we may earn a commission at no extra cost to you. All commission rates are based on actual merchant-approved rates. We never invent commission percentages or promote poor-quality products simply because they pay more.</p>
+                <h3>3. Product Information Accuracy</h3>
+                <p>While we strive to provide accurate and up-to-date product information, we do not warrant or guarantee the accuracy, completeness, or timeliness of any product data. Prices, availability, and specifications may change without notice. Users should verify all information on the merchant's official website before making a purchase.</p>
 
-            <h3>5. User-Generated Content</h3>
-            <p>The platform does not currently accept user-generated content. All product listings and information are curated by the Tech Deals Pakistan team.</p>
+                <h3>4. Affiliate Relationships</h3>
+                <p>Tech Deals Pakistan participates in affiliate marketing programs. When you click on an affiliate link and make a purchase, we may earn a commission at no extra cost to you. All commission rates are based on actual merchant-approved rates. We never invent commission percentages or promote poor-quality products simply because they pay more.</p>
 
-            <h3>5. External Links</h3>
-            <p>Our platform may contain links to external websites that are not provided by or affiliated with us. We have no control over the content, privacy policies, or practices of any third-party sites or services. We strongly encourage you to read the terms and privacy policies of any external websites you visit.</p>
+                <h3>5. User-Generated Content</h3>
+                <p>The platform does not currently accept user-generated content. All product listings and information are curated by the Tech Deals Pakistan team.</p>
 
-            <h3>6. Limitation of Liability</h3>
-            <p>To the maximum extent permitted by applicable law, Tech Deals Pakistan shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of data, loss of profits, or any other loss, arising out of or relating to any use of the platform or any third-party content or services.</p>
+                <h3>6. External Links</h3>
+                <p>Our platform may contain links to external websites that are not provided by or affiliated with us. We have no control over the content, privacy policies, or practices of any third-party sites or services. We strongly encourage you to read the terms and privacy policies of any external websites you visit.</p>
 
-            <h3>7. Indemnification</h3>
-            <p>You agree to indemnify and hold harmless Tech Deals Pakistan, its owners, affiliates, and partners from any claims, damages, obligations, losses, liabilities, costs, or debts, and expenses, including but not limited to legal fees, arising from your use of the platform or your violation of these terms and conditions.</p>
+                <h3>7. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by applicable law, Tech Deals Pakistan shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of data, loss of profits, or any other loss, arising out of or relating to any use of the platform or any third-party content or services.</p>
 
-            <h3>8. Governing Law</h3>
-            <p>These terms and conditions shall be governed by and construed in accordance with the laws of Pakistan, without regard to its conflict of law provisions. Our failure to exercise or enforce any right or provision of these terms shall not constitute a waiver of such right or provision.</p>
+                <h3>8. Indemnification</h3>
+                <p>You agree to indemnify and hold harmless Tech Deals Pakistan, its owners, affiliates, and partners from any claims, damages, obligations, losses, liabilities, costs, or debts, and expenses, including but not limited to legal fees, arising from your use of the platform or your violation of these terms and conditions.</p>
 
-            <h3>9. Changes to Terms</h3>
-            <p>We reserve the right to modify these terms and conditions at any time. Please review this page periodically for changes. Your continued use of the platform after any such changes constitutes your acceptance of the new terms.</p>
+                <h3>9. Governing Law</h3>
+                <p>These terms and conditions shall be governed by and construed in accordance with the laws of Pakistan, without regard to its conflict of law provisions. Our failure to exercise or enforce any right or provision of these terms shall not constitute a waiver of such right or provision.</p>
 
-            <h3>10. Contact Information</h3>
-            <p>If you have any questions about these Terms and Conditions, please contact us at: <strong>info@techdealspakistan.com</strong></p>
+                <h3>10. Changes to Terms</h3>
+                <p>We reserve the right to modify these terms and conditions at any time. Please review this page periodically for changes. Your continued use of the platform after any such changes constitutes your acceptance of the new terms.</p>
+
+                <h3>11. Contact Information</h3>
+                <p>If you have any questions about these Terms and Conditions, please contact us at: <strong>info@techdealspakistan.com<span class="unavailable-badge">Example</span></strong></p>
+            </div>
         </div>
     </div>
 
     <a href="index.html" class="btn-back">← Back to Tech Deals Pakistan</a>
 
+    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            &copy; 2026 Tech Deals Pakistan. All rights reserved.
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Tech Deals Pakistan</h4>
+                <p>Your trusted source for tech deals in Pakistan. We help you find the best prices and products.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <p>Stay updated with latest deals:</p>
+                <div style="margin-top: 15px;">
+                    <a href="#" style="color: rgba(255,255,255,0.7); margin-right: 10px; font-size: 18px;">📱</a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); margin-right: 10px; font-size: 18px;">📸</a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 18px;">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tech Deals Pakistan. All rights reserved.<br>
+            PKR Currency | Mobile First Design | Free Resources
         </div>
     </footer>
+
+    <script>
+        // Side Navigation
+        const menuToggle = document.getElementById('menuToggle');
+        const closeNav = document.getElementById('closeNav');
+        const sideNav = document.getElementById('sideNav');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function openNavMenu() {
+            sideNav.classList.add('open');
+            navOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNavMenu() {
+            sideNav.classList.remove('open');
+            navOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openNavMenu);
+        closeNav.addEventListener('click', closeNavMenu);
+        navOverlay.addEventListener('click', closeNavMenu);
+    </script>
 </body>
 </html>
